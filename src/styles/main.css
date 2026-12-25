@@ -1,0 +1,1467 @@
+:root {
+  --gold-bright: #fff3cf;
+  --gold-main: #f4d38c;
+  --gold-soft: rgba(244, 211, 140, 0.65);
+  --aurora-cyan: #5ff5e0;
+  --glass-bg: rgba(7, 17, 34, 0.72);
+  --glass-border: rgba(244, 211, 140, 0.26);
+  --text-main: #f5f7fb;
+  --text-dim: rgba(220, 232, 248, 0.68);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #020612;
+  color: var(--text-main);
+  font-family: 'Noto Serif SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#scene-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+.firework-dimmer {
+  position: fixed;
+  inset: 0;
+  z-index: 38;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 96% 58% at 50% 25%,
+    rgba(2, 5, 15, 0.56) 0%,
+    rgba(2, 5, 14, 0.62) 56%,
+    rgba(2, 5, 12, 0.48) 100%
+  );
+  transition: opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.firework-dimmer.active {
+  opacity: 1;
+}
+
+.firework-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================================
+   TOP MINIMAL ACTION ORBS
+   ========================================================================= */
+#top-bar {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 15;
+  pointer-events: none;
+  animation: fadeInSoft 0.8s ease forwards;
+}
+
+.top-left,
+.top-right {
+  display: flex;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.icon-orb {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 211, 140, 0.30);
+  background: rgba(6, 16, 32, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--gold-main);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.icon-orb:active {
+  transform: scale(0.92);
+}
+
+.icon-orb svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* 3-Bar Breathing Champagne-Gold Equalizer Audio Orb */
+.audio-orb {
+  position: relative;
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  height: 14px;
+}
+
+.eq-bar {
+  width: 1.8px;
+  border-radius: 2px;
+  background: var(--gold-main);
+  box-shadow: 0 0 8px rgba(244, 211, 140, 0.55);
+  transition: height 0.25s ease, opacity 0.25s ease;
+}
+
+.eq-bar.b1 { height: 7px; animation: eqDance1 1.25s ease-in-out infinite; }
+.eq-bar.b2 { height: 13px; animation: eqDance2 0.98s ease-in-out infinite; }
+.eq-bar.b3 { height: 9px; animation: eqDance3 1.42s ease-in-out infinite; }
+
+.audio-orb.muted .eq-bar {
+  animation: none;
+  height: 3px;
+  opacity: 0.42;
+}
+
+.audio-orb.muted::after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 1.2px;
+  background: rgba(244, 211, 140, 0.72);
+  transform: rotate(-38deg);
+  border-radius: 2px;
+}
+
+@keyframes eqDance1 {
+  0%, 100% { height: 5px; }
+  50% { height: 12px; }
+}
+@keyframes eqDance2 {
+  0%, 100% { height: 13px; }
+  50% { height: 6px; }
+}
+@keyframes eqDance3 {
+  0%, 100% { height: 7px; }
+  50% { height: 14px; }
+}
+
+/* Sleek Top-Right Translucent Champagne-Gold Keepsake Card Capsule ("贺卡") */
+.pill-card-orb {
+  height: 36px;
+  padding: 0 13px 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 211, 140, 0.34);
+  background: rgba(6, 16, 32, 0.50);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--gold-bright);
+  font-family: inherit;
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.pill-card-orb svg {
+  width: 15px;
+  height: 15px;
+  color: var(--gold-main);
+  flex-shrink: 0;
+}
+
+.pill-card-orb:active {
+  transform: scale(0.94);
+}
+
+.gift-mini .mini-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--aurora-cyan);
+  box-shadow: 0 0 8px var(--aurora-cyan);
+}
+
+/* Whisper-light delayed opening tap cue (borderless, positioned gently beneath the planetary horizon star) */
+.seed-tap-hint {
+  position: fixed;
+  left: 50%;
+  bottom: max(7.2vh, calc(env(safe-area-inset-bottom) + 44px));
+  transform: translateX(-50%);
+  z-index: 12;
+  pointer-events: none;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: rgba(244, 224, 178, 0.78);
+  text-shadow: 0 0 14px rgba(190, 232, 255, 0.38);
+  opacity: 0;
+  animation: seedWhisperFade 2.6s ease-in-out infinite;
+  transition: opacity 0.55s ease;
+}
+
+@keyframes seedWhisperFade {
+  0%, 100% { opacity: 0.38; }
+  50% { opacity: 0.68; }
+}
+
+/* =========================================================================
+   ORBITAL FOCUS WHISPER PILL (Ultra-subtle, appears only when star hits center)
+   ========================================================================= */
+.focus-whisper {
+  position: fixed;
+  left: 50%;
+  top: calc(max(16px, env(safe-area-inset-top)) + 4px);
+  transform: translateX(-50%);
+  z-index: 16;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(6, 18, 36, 0.58);
+  border: 1px solid rgba(244, 211, 140, 0.24);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  color: rgba(248, 244, 232, 0.94);
+  cursor: pointer;
+  animation: whisperPop 0.35s ease;
+  white-space: nowrap;
+}
+
+.whisper-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px currentColor;
+}
+
+/* =========================================================================
+   KEYWORD MAGIC SKY POETIC BANNER
+   ========================================================================= */
+.magic-banner {
+  position: fixed;
+  top: calc(max(16px, env(safe-area-inset-top)) + 48px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 56;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(8, 20, 40, 0.78);
+  border: 1px solid rgba(244, 211, 140, 0.38);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-size: 12px;
+  color: var(--gold-bright);
+  letter-spacing: 0.05em;
+  max-width: calc(100vw - 28px);
+  text-align: center;
+  line-height: 1.45;
+  white-space: normal;
+  pointer-events: none;
+  animation: fadeSlideDown 0.45s ease;
+}
+
+/* =========================================================================
+   FLOATING 3D SILVER CRYSTAL PARTICLE GIFT BOX (To 你)
+   Centered harmoniously right beneath the curved planetary arc & above Merry Christmas!
+   ========================================================================= */
+.gift-stage {
+  position: fixed;
+  left: 50%;
+  bottom: calc(max(18px, env(safe-area-inset-bottom)) + 132px);
+  transform: translateX(-50%);
+  z-index: 16;
+  animation: giftCenterFloatIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gift-crystal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.gift-crystal:active {
+  transform: scale(0.93);
+}
+
+.gift-stage.receded {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.gift-particle-canvas {
+  width: 92px;
+  height: 92px;
+  display: block;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 96%);
+  mask-image: radial-gradient(circle, #000 58%, transparent 96%);
+}
+
+.gift-tag {
+  margin-top: -10px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: rgba(6, 14, 28, 0.58);
+  border: 1px solid rgba(244, 211, 140, 0.44);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.42);
+  font-size: 11px;
+  color: var(--gold-bright);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.gift-tag-label {
+  font-style: italic;
+  font-size: 11px;
+  color: var(--gold-soft);
+}
+
+/* =========================================================================
+   BOTTOM SIGNATURE STAGE (Whisper-quiet luxury gallery aesthetic — zero heavy buttons!)
+   ========================================================================= */
+.bottom-stage {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 24px;
+  pointer-events: none;
+  animation: fadeUpSoft 1.0s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.merry-title {
+  /* Light-Italic Editorial Serif Typography */
+  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(42px, 11vw, 54px);
+  line-height: 1.32;
+  padding: 8px 16px 2px;
+  margin: -6px 0 -4px;
+  background: linear-gradient(180deg, #fffaf0 0%, #f1d392 52%, #c4964c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(242, 206, 132, 0.36));
+  letter-spacing: 0.05em;
+  overflow: visible;
+}
+
+.tree-meta-line {
+  margin-top: 2px;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  color: rgba(244, 218, 162, 0.72);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+  white-space: nowrap;
+}
+
+.gallery-footer-line {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+.btn-editorial-star {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px 9px;
+  border: none;
+  border-bottom: 1px solid rgba(244, 211, 140, 0.42);
+  background: transparent;
+  color: rgba(255, 244, 218, 0.92);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  cursor: pointer;
+  transition: opacity 0.2s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-editorial-star::after {
+  content: '';
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 240, 196, 0.95), transparent);
+  box-shadow: 0 0 12px rgba(255, 224, 148, 0.7);
+}
+
+.btn-editorial-star:active {
+  transform: scale(0.96);
+  opacity: 0.8;
+}
+
+.tree-meta-dot {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: rgba(244, 211, 140, 0.56);
+  padding-left: 10px;
+  border-left: 1px solid rgba(244, 211, 140, 0.22);
+}
+
+.btn-star-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 211, 140, 0.46);
+  background: linear-gradient(135deg, rgba(244, 211, 140, 0.16), rgba(95, 245, 224, 0.08));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--gold-bright);
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.btn-star-primary.full-width {
+  width: 100%;
+  padding: 12px 20px;
+}
+
+.btn-star-glint {
+  color: var(--gold-main);
+  font-size: 12px;
+}
+
+/* =========================================================================
+   GLASSMORPHISM MODALS (READER, COMPOSE, LAUNCHPAD, SHARE)
+   ========================================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(2, 5, 14, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeInSoft 0.28s ease;
+}
+
+.glass-card {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 24px;
+  padding: 26px 22px 22px;
+  background: linear-gradient(160deg, rgba(12, 26, 50, 0.88), rgba(6, 14, 28, 0.94));
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 245, 220, 0.15);
+  animation: cardRise 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.card-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-dim);
+  font-size: 13px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+/* =========================================================================
+   FROSTED PEARL-SILVER CRYSTAL CHAT BUBBLE (Haute-Couture Translucent Vellum Glass!)
+   Zero heavy navy-black box — luminous translucent silver-white frosted glass with crisp dark ink!
+   ========================================================================= */
+.bubble-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 42;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 18px;
+  animation: fadeInSoft 0.24s ease;
+}
+
+.chat-bubble-wrap {
+  position: relative;
+  z-index: 42;
+  width: 100%;
+  max-width: 376px;
+  /* Leaves a dedicated upper showcase gallery above the bubble for the breathing 3D firework particle motif! */
+  margin-top: min(26vh, 186px);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  animation: bubbleSlideIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.chat-avatar-col {
+  flex-shrink: 0;
+  padding-top: 22px;
+}
+
+.chat-star-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: #182030;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(232, 239, 250, 0.72));
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24), 0 0 18px var(--avatar-glow, rgba(244, 211, 140, 0.45));
+}
+
+.chat-main-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-sender-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(248, 250, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  font-size: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+}
+
+.chat-sender-name {
+  color: #151b28;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.chat-sep-dot {
+  color: rgba(164, 128, 66, 0.78);
+  font-weight: 600;
+  font-size: 13px;
+  margin: 0 1px;
+}
+
+.chat-to-tag {
+  color: #364156;
+  font-size: 12px;
+}
+
+.chat-mode-tag {
+  margin-left: auto;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(168, 130, 62, 0.14);
+  border: 1px solid rgba(168, 130, 62, 0.30);
+  color: #8c692a;
+}
+
+/* Translucent Pearl-Silver Frosted Glass Message Bubble */
+.glass-chat-bubble {
+  position: relative;
+  padding: 16px 38px 14px 18px;
+  border-radius: 4px 20px 20px 20px;
+  background: linear-gradient(
+    145deg,
+    rgba(252, 253, 255, 0.90) 0%,
+    rgba(240, 244, 252, 0.84) 55%,
+    rgba(249, 246, 240, 0.88) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(202, 214, 232, 0.35);
+}
+
+/* Seamless delicate glass speech-bubble pointer tail on upper-left */
+.glass-chat-bubble::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 12px;
+  width: 8px;
+  height: 12px;
+  background: rgba(250, 252, 255, 0.90);
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+
+.bubble-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(20, 28, 44, 0.12);
+  background: rgba(255, 255, 255, 0.55);
+  color: rgba(24, 32, 48, 0.62);
+  font-size: 11px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+
+.bubble-text {
+  font-size: 15px;
+  line-height: 1.78;
+  color: #161d2b;
+  font-weight: 400;
+  white-space: pre-wrap;
+  word-break: break-word;
+  /* Gracefully scrolls for unlimited-length heartfelt letters without breaking screen framing! */
+  max-height: 44vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding-right: 4px;
+}
+
+.bubble-text.mist-reveal {
+  animation: starMistReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes starMistReveal {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.bubble-text::-webkit-scrollbar,
+.letter-paper-area textarea::-webkit-scrollbar,
+.launch-msg::-webkit-scrollbar {
+  width: 3px;
+}
+
+.bubble-text::-webkit-scrollbar-thumb,
+.letter-paper-area textarea::-webkit-scrollbar-thumb,
+.launch-msg::-webkit-scrollbar-thumb {
+  background: rgba(168, 134, 72, 0.36);
+  border-radius: 999px;
+}
+
+.bubble-text.locked-body {
+  color: #46536b;
+  font-style: italic;
+}
+
+.bubble-meta-row {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(24, 34, 54, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bubble-magic-tag {
+  font-size: 11px;
+  font-family: inherit;
+  color: #8b6523;
+  background: rgba(206, 162, 84, 0.16);
+  border: 1px solid rgba(186, 142, 66, 0.34);
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.2s ease;
+}
+
+.bubble-magic-tag:active {
+  transform: scale(0.95);
+  background: rgba(206, 162, 84, 0.28);
+}
+
+.bubble-status {
+  margin-left: auto;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: rgba(24, 34, 54, 0.48);
+}
+
+/* Compact Pearl-Glass Reaction Pills underneath bubble */
+.bubble-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pill-reaction {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(248, 250, 255, 0.76);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: #1c2434;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.pill-reaction .echo-spark {
+  color: #b08234;
+}
+
+.pill-reaction:active {
+  transform: scale(0.95);
+}
+
+.pill-reaction.echoed {
+  background: linear-gradient(135deg, rgba(255, 244, 224, 0.90), rgba(240, 224, 192, 0.86));
+  border-color: rgba(196, 152, 76, 0.65);
+  color: #705018;
+}
+
+.echo-count {
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+.pill-pass-on {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 240, 200, 0.75);
+  background: linear-gradient(135deg, #ebd096 0%, #c99d52 100%);
+  color: #1a1207;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(212, 166, 86, 0.34);
+}
+
+@keyframes bubbleSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================================================
+   HAUTE-COUTURE FROSTED SILVER-PEARL VELLUM STATIONERY CARD
+   Translucent silver-white luxury greeting card over aurora night sky — ZERO navy-black!
+   ========================================================================= */
+.stationery-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 372px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 26px;
+  padding: 32px 26px 26px;
+  background: linear-gradient(
+    155deg,
+    rgba(253, 254, 255, 0.92) 0%,
+    rgba(241, 244, 251, 0.88) 52%,
+    rgba(249, 246, 240, 0.91) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.46),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 0 32px rgba(255, 255, 255, 0.38);
+  animation: cardRise 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Engraved double champagne-silver hairline stationery border */
+.stationery-sheet::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border-radius: 18px;
+  border: 1px solid rgba(176, 142, 82, 0.28);
+  pointer-events: none;
+}
+
+.stationery-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(20, 28, 44, 0.12);
+  background: rgba(255, 255, 255, 0.6);
+  color: rgba(24, 34, 52, 0.58);
+  font-size: 12px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+
+.stationery-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: #967438;
+}
+
+.eyebrow-line {
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(168, 132, 68, 0.55), transparent);
+}
+
+.letter-inline-field {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 2px 8px;
+  border-bottom: 1px solid rgba(166, 132, 72, 0.32);
+  transition: border-color 0.25s ease;
+}
+
+.letter-inline-field:focus-within {
+  border-bottom-color: #a67d34;
+}
+
+.letter-inline-field.align-right {
+  justify-content: flex-end;
+  margin-top: 8px;
+  margin-left: auto;
+  max-width: 72%;
+}
+
+.letter-inline-field label {
+  font-family: 'Pinyon Script', 'Cormorant Garamond', serif;
+  font-size: 27px;
+  line-height: 1;
+  color: #9e7834;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.letter-inline-field input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #161d2c;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.letter-inline-field.align-right input {
+  text-align: right;
+}
+
+.letter-paper-area {
+  margin-top: 18px;
+  padding: 6px 2px 10px;
+  border-bottom: 1px solid rgba(24, 34, 54, 0.12);
+}
+
+.letter-paper-area textarea {
+  width: 100%;
+  min-height: 114px;
+  max-height: 34vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  color: #182030;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.9;
+  letter-spacing: 0.03em;
+  /* Delicate silver-champagne ruled stationery lines scrolling naturally with local text! */
+  background-image: linear-gradient(to bottom, transparent 27.5px, rgba(164, 136, 86, 0.16) 28.5px);
+  background-size: 100% 28.5px;
+  background-attachment: local;
+}
+
+.letter-inline-field input::placeholder,
+.letter-paper-area textarea::placeholder {
+  color: rgba(34, 46, 68, 0.38);
+  font-weight: 300;
+}
+
+.textarea-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 11px;
+}
+
+.compose-magic-hint {
+  color: #946c26;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.char-count {
+  color: rgba(34, 46, 68, 0.46);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.stationery-footer-bar {
+  display: flex;
+  justify-content: center;
+  margin: 18px 0 16px;
+}
+
+.whisper-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.whisper-opt {
+  background: none;
+  border: none;
+  color: rgba(30, 42, 62, 0.45);
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 4px 2px;
+  transition: color 0.2s ease;
+}
+
+.whisper-opt.active {
+  color: #161d2c;
+  font-weight: 600;
+}
+
+.whisper-sep {
+  color: rgba(24, 34, 54, 0.20);
+  font-size: 11px;
+}
+
+.seg-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  opacity: 0.4;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.whisper-opt.active .seg-dot {
+  opacity: 1;
+  transform: scale(1.18);
+}
+
+.seg-dot.public {
+  background: #20a88e;
+  box-shadow: 0 0 8px rgba(32, 168, 142, 0.55);
+}
+
+.seg-dot.private {
+  background: #967236;
+  box-shadow: 0 0 8px rgba(150, 114, 54, 0.55);
+}
+
+/* Brushed Champagne-Gold Embossed Seal CTA */
+.btn-wax-seal {
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(182, 142, 72, 0.55);
+  background: linear-gradient(135deg, #1b2436 0%, #2b354b 100%);
+  color: #f8e5ba;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(18, 24, 38, 0.28), inset 0 1px 0 rgba(255, 246, 224, 0.22);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-wax-seal:active {
+  transform: scale(0.97);
+}
+
+/* Step 2: Interactive Swipe-Up Star Launchpad on Silver-Pearl Stationery */
+.launch-preview {
+  padding: 14px 4px 16px;
+  border-bottom: 1px solid rgba(164, 132, 76, 0.24);
+  margin-bottom: 20px;
+}
+
+.launch-to {
+  font-family: 'Pinyon Script', 'Noto Serif SC', serif;
+  font-size: 24px;
+  color: #9a7432;
+  margin-bottom: 8px;
+}
+
+.launch-msg {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.78;
+  color: #182030;
+  max-height: 24vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.launch-from {
+  margin-top: 10px;
+  text-align: right;
+  font-size: 12px;
+  font-style: italic;
+  color: #7c6236;
+}
+
+.launch-track {
+  position: relative;
+  height: 172px;
+  width: 84px;
+  margin: 0 auto 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 134, 72, 0.38);
+  background: linear-gradient(180deg, rgba(24, 34, 54, 0.14), rgba(186, 148, 82, 0.08));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 10px;
+  touch-action: none;
+}
+
+.launch-beam {
+  position: absolute;
+  top: 16px;
+  bottom: 42px;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(168, 132, 68, 0.8), rgba(168, 132, 68, 0.12));
+}
+
+.launch-arrows {
+  position: absolute;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: rgba(150, 114, 54, 0.72);
+  font-size: 14px;
+  line-height: 0.7;
+  pointer-events: none;
+}
+
+.btn-text-subtle {
+  display: block;
+  margin: 6px auto 0;
+  background: none;
+  border: none;
+  color: rgba(28, 38, 58, 0.58);
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  padding: 6px 12px;
+}
+
+.launch-arrows span {
+  animation: arrowLift 1.5s ease-in-out infinite;
+}
+.launch-arrows span:nth-child(2) { animation-delay: 0.2s; }
+.launch-arrows span:nth-child(3) { animation-delay: 0.4s; }
+
+.launch-star-handle {
+  position: relative;
+  z-index: 2;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8de 0%, #f0ca7a 52%, rgba(186, 148, 82, 0.35) 100%);
+  box-shadow: 0 6px 24px rgba(186, 144, 68, 0.48);
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  transition: transform 0.15s ease;
+}
+
+.handle-core {
+  color: #161108;
+  font-size: 24px;
+}
+
+/* =========================================================================
+   BORDERLESS GALLERY EXHIBITION SHARE OVERLAY (Zero boxy SaaS dialog!)
+   ========================================================================= */
+.share-gallery-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(2, 5, 14, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(20px, env(safe-area-inset-top)) 20px max(22px, env(safe-area-inset-bottom));
+  animation: fadeInSoft 0.28s ease;
+}
+
+.gallery-close {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 211, 140, 0.26);
+  background: rgba(8, 16, 30, 0.55);
+  color: rgba(255, 244, 218, 0.8);
+  font-size: 13px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 55;
+}
+
+.gallery-stage {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: cardRise 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-poster-wrap {
+  position: relative;
+  height: min(68vh, 540px);
+  aspect-ratio: 3 / 5;
+  max-width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #020612;
+  border: 1px solid rgba(244, 211, 140, 0.26);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.78),
+    0 0 40px rgba(95, 245, 224, 0.08);
+  display: grid;
+  place-items: center;
+}
+
+.gallery-poster-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.poster-loading {
+  position: absolute;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--gold-soft);
+}
+
+.gallery-caption {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: rgba(244, 226, 188, 0.62);
+  text-align: center;
+}
+
+.gallery-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.pill-gallery-primary {
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 220, 156, 0.56);
+  background: linear-gradient(135deg, rgba(246, 212, 138, 0.24), rgba(210, 158, 72, 0.12));
+  color: var(--gold-bright);
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.pill-gallery-glass {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(245, 247, 252, 0.88);
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(max(24px, env(safe-area-inset-bottom)) + 12px);
+  transform: translateX(-50%);
+  z-index: 90;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(12, 24, 44, 0.92);
+  border: 1px solid rgba(244, 211, 140, 0.4);
+  color: var(--gold-bright);
+  font-size: 13px;
+  white-space: nowrap;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes fadeInSoft {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeUpSoft {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translate(-50%, -10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes cardRise {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes whisperPop {
+  from { opacity: 0; transform: translate(-50%, 6px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes giftCenterFloatIn {
+  from { opacity: 0; transform: translate(-50%, 16px) scale(0.84); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+@keyframes giftFloatIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.8); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes pulseRing {
+  0%, 100% { transform: scale(0.95); opacity: 0.45; }
+  50% { transform: scale(1.12); opacity: 0.85; }
+}
+
+@keyframes arrowLift {
+  0%, 100% { opacity: 0.25; transform: translateY(4px); }
+  50% { opacity: 0.95; transform: translateY(-4px); }
+}
+
+/* =========================================================================
+   FIRST-GESTURE SOUND GATE (Mobile WebView audio unlock)
+   ========================================================================= */
+#sound-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 42%, rgba(4, 12, 26, 0.18) 0%, rgba(2, 6, 18, 0.66) 72%);
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.65s ease;
+  cursor: pointer;
+}
+#sound-gate.gate-out {
+  opacity: 0;
+  pointer-events: none;
+}
+.sound-gate-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: gateBreath 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+.sound-gate-star {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  color: rgba(244, 224, 178, 0.92);
+  filter: drop-shadow(0 0 7px rgba(190, 232, 255, 0.55));
+  animation: gateSnowFloat 3.6s ease-in-out infinite;
+  will-change: transform, filter;
+}
+.sound-gate-star svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@keyframes gateSnowFloat {
+  0%, 100% {
+    transform: translateY(2px) rotate(-5deg) scale(0.96);
+    filter: drop-shadow(0 0 5px rgba(190, 232, 255, 0.32));
+  }
+  50% {
+    transform: translateY(-3px) rotate(5deg) scale(1.05);
+    filter: drop-shadow(0 0 12px rgba(190, 232, 255, 0.85));
+  }
+}
+.sound-gate-text {
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+  font-size: 16px;
+  letter-spacing: 0.42em;
+  padding-left: 0.42em;
+  color: rgba(244, 224, 178, 0.92);
+  text-shadow: 0 0 16px rgba(190, 232, 255, 0.32);
+}
+@keyframes gateBreath {
+  0%, 100% { opacity: 0.62; }
+  50% { opacity: 1; }
+}

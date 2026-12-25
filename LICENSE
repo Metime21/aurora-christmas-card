@@ -1,0 +1,86 @@
+# License / 开源许可协议（非商用 · 署名 · 相同方式共享）
+
+Copyright (c) 2026 Metime21 (https://github.com/Metime21)
+
+---
+
+## 中文简明条款摘要（完整法律条款以英文正文为准）
+
+本项目（包含源代码、GLSL 着色器、3D 粒子编舞、15 套粒子烟花点云、贺卡排版与自合成圣诞配乐）免费开放给个人学习与非营利分享使用，遵循 **PolyForm Noncommercial 1.0.0（代码部分）** 与 **CC BY-NC-SA 4.0（创意美术与音频部分）**：
+
+- ✅ **允许（Free for Non-Commercial Use）**：
+  - 个人学习、研究代码与动效实现；
+  - 自行部署到你的个人云服务器或任意静态托管平台，免费转发给亲友使用；
+  - 非营利目的的二次创作与改造，**但必须显著保留原作者署名（`Metime21`）与本仓库链接**，且公开发布的二次创作须采用相同的非商用许可协议。
+- ❌ **严禁（Strictly Prohibited Without Commercial License）**：
+  - 任何形式的商业用途、直接或间接盈利行为；
+  - 搬运售卖源码或模板、在闲鱼/淘宝/小红书/电商平台收费代制作或收费代部署；
+  - 用于企业、品牌、商业公众号或付费社群的营销引流、广告变现、付费解锁或打包进商业软件/SaaS 产品；
+  - 删除、篡改或隐藏原作者版权声明及本许可协议。
+- 📩 **商业授权联系**：如需商业使用或定制授权，请在本 GitHub 仓库提交 Issue（标题注明 `[Commercial License]`）联系原作者 `Metime21`。
+- ⚠️ **免责声明**：本软件按“原样（AS-IS）”提供，不提供任何明示或暗示的担保。部署者自行承担部署产生的云服务费用、域名配置及所运营站点的内容合规责任。
+
+---
+
+## Part 1 — Software Source Code License: PolyForm Noncommercial License 1.0.0
+
+https://polyformproject.org/licenses/noncommercial/1.0.0
+
+### Acceptance
+
+In order to get any license under these terms, you must agree to them as both strict obligations and conditions to all your licenses.
+
+### Copyright License
+
+The licensor (`Metime21`) grants you a copyright license for the software to do everything you might do with the software that would otherwise infringe the licensor's copyright in it for any permitted purpose. However, you may only distribute the software according to Distribution License and make changes or new works based on the software according to Changes and New Works License.
+
+### Distribution License
+
+The licensor grants you an additional copyright license to distribute copies of the software. Your license to distribute covers distributing the software with changes and new works permitted under Changes and New Works License.
+
+### Notices
+
+You must ensure that anyone who gets a copy of any part of the software from you also gets a copy of these terms or the URL for them above, as well as copies of any plain-text lines beginning with `Required Notice:` that the licensor provided with the software.
+
+Required Notice: Copyright (c) 2026 Metime21 (https://github.com/Metime21). Licensed for Non-Commercial Use Only. Commercial licensing inquiries: via GitHub Issues on this repository.
+
+### Changes and New Works License
+
+The licensor grants you an additional copyright license to make changes and new works based on the software for any permitted purpose, provided that you retain clear attribution to the original author (`Metime21`) and distribute any public derivative works under these same noncommercial terms.
+
+### Noncommercial Purposes
+
+Any noncommercial purpose is a permitted purpose.
+
+### Personal Uses
+
+Personal use for research, experiment, testing, and sharing freely with family and friends for the benefit of public knowledge, personal study, private entertainment, hobby projects, or amateur pursuits — where no commercial advantage or monetary compensation is sought — is use for a noncommercial purpose.
+
+### No Commercial Use
+
+Use of the software for commercial advantage, monetary compensation, paid deployment services, reselling templates/source code, commercial brand marketing, lead generation, ad monetization, or commercial SaaS operation is strictly prohibited without prior written commercial permission from the licensor (`Metime21`, contact via GitHub Issues on this repository).
+
+### No Liability
+
+As far as the law allows, the software comes as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the software, under any kind of legal claim.
+
+---
+
+## Part 2 — Creative Visuals, 3D Particle Choreography, Motif Point Clouds & Audio Assets
+
+All original creative visual designs, GLSL shader art, 3D particle Christmas tree & crystal gift box choreography, 15 firework particle motif point-cloud datasets (`src/config/motifPointClouds.ts`), keepsake card layout (`src/services/poster.ts`), and procedurally synthesized audio tracks (`public/audio/*.mp3`) are additionally licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)**:
+
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+You must give appropriate credit to **Metime21**, provide a link to the license and original repository, indicate if changes were made, never use the material for commercial purposes, and distribute any remixed/transformed public contributions under the same license.
+
+---
+
+## Part 3 — Third-Party Open-Source Acknowledgements
+
+- `three` — MIT License
+- `qrcode` — MIT License
+- `vite` — MIT License
+- `typescript` — Apache-2.0 License
+- Fonts (`Cormorant Garamond`, `Noto Serif SC`, `Pinyon Script`) — SIL Open Font License 1.1 (OFL)
+- Traditional melody (*Jingle Bells*, 1857) — Public Domain (audio synthesis 100% original)

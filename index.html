@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#030a18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:title" content="极光星树 · 一份等待拆开的圣诞祝福" />
+  <meta property="og:description" content="在极光星空下点亮一颗星光，把温暖一路传下去。" />
+  <title>Merry Christmas · 极光星树</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+SC:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <style>html,body{background:#020612;margin:0;color:#f5f7fb;} .hidden{display:none!important;}</style>
+</head>
+<body>
+  <div id="app">
+    <!-- 首次手势门帘：移动端内置浏览器在首次点击前禁止出声，轻触「圣诞启程」即可解锁音效并开演 -->
+    <div id="sound-gate" role="button" aria-label="圣诞启程">
+      <div class="sound-gate-inner">
+        <span class="sound-gate-star" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <g stroke-width="1.25" opacity="0.95">
+              <path d="M12 3V21 M12 5.6L10.2 7.1 M12 5.6L13.8 7.1 M12 18.4L10.2 16.9 M12 18.4L13.8 16.9"/>
+              <path d="M12 3V21 M12 5.6L10.2 7.1 M12 5.6L13.8 7.1 M12 18.4L10.2 16.9 M12 18.4L13.8 16.9" transform="rotate(60 12 12)"/>
+              <path d="M12 3V21 M12 5.6L10.2 7.1 M12 5.6L13.8 7.1 M12 18.4L10.2 16.9 M12 18.4L13.8 16.9" transform="rotate(120 12 12)"/>
+            </g>
+          </svg>
+        </span>
+        <span class="sound-gate-text">圣诞启程</span>
+      </div>
+    </div>
+    <canvas id="scene-canvas"></canvas>
+    <div id="firework-dimmer" class="firework-dimmer" aria-hidden="true"></div>
+    <canvas id="firework-canvas" class="firework-canvas"></canvas>
+
+    <!-- Top minimal bar -->
+    <header id="top-bar" class="ui-layer hidden">
+      <div class="top-left">
+        <button id="btn-audio" class="icon-orb audio-orb" aria-label="声音开关" title="音乐开关">
+          <span class="eq-bars" aria-hidden="true">
+            <span class="eq-bar b1"></span>
+            <span class="eq-bar b2"></span>
+            <span class="eq-bar b3"></span>
+          </span>
+        </button>
+        <button id="btn-my-gift-mini" class="icon-orb gift-mini hidden" aria-label="重温收到的祝福" title="重温收到的祝福">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="6" width="18" height="13" rx="2" />
+            <path d="M3 8l9 6 9-6" />
+          </svg>
+          <span class="mini-dot"></span>
+        </button>
+      </div>
+
+      <div class="top-right">
+        <button id="btn-poster-quick" class="pill-card-orb" aria-label="生成并保存圣诞贺卡" title="生成并保存圣诞贺卡">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35">
+            <rect x="4" y="2.5" width="12" height="15" rx="2" />
+            <path d="M10 6.8v3.4M8.3 8.5h3.4" stroke-linecap="round" />
+            <path d="M7.2 13.4h5.6" stroke-linecap="round" opacity="0.7" />
+          </svg>
+          <span>贺卡</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Subtle delayed opening whisper (only fades in after 4.2s idle if user hasn't tapped the rippling star yet) -->
+    <div id="seed-tap-hint" class="seed-tap-hint hidden" aria-hidden="true">✦ 轻触星光</div>
+
+    <!-- Subtle orbital focus whisper pill (appears only when a star passes front focus while spinning) -->
+    <div id="focus-whisper" class="focus-whisper hidden" role="button" tabindex="0">
+      <span class="whisper-dot"></span>
+      <span class="whisper-text"></span>
+    </div>
+
+    <!-- Keyword sky magic toast (brief poetic shimmer, auto-fades) -->
+    <div id="magic-banner" class="magic-banner hidden"></div>
+
+    <!-- Floating 3D Particle-Sculpted Personal Gift (To 你) -->
+    <div id="gift-stage" class="gift-stage hidden">
+      <div id="gift-box-btn" class="gift-crystal" role="button" tabindex="0" aria-label="拆开给你的圣诞礼物">
+        <canvas id="gift-particle-canvas" class="gift-particle-canvas"></canvas>
+        <div class="gift-tag">
+          <span class="gift-tag-label">To</span>
+          <span id="gift-recipient-name" class="gift-tag-name">你</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Signature Title & Vertical 3-Tier Editorial Axis -->
+    <footer id="bottom-stage" class="bottom-stage hidden">
+      <h1 class="merry-title">Merry Christmas</h1>
+      <div id="tree-meta" class="tree-meta-line hidden"></div>
+      <div class="gallery-footer-line">
+        <button id="btn-compose" class="btn-editorial-star">
+          <span class="btn-star-glint">✦</span>
+          <span id="btn-compose-label">点亮第一颗星光</span>
+        </button>
+      </div>
+    </footer>
+
+    <!-- Modal 1: Translucent Frosted-Glass Chat Message Bubble -->
+    <div id="modal-reader" class="bubble-overlay hidden" aria-hidden="true">
+      <div class="chat-bubble-wrap">
+        <div class="chat-avatar-col">
+          <div id="reader-star-gem" class="chat-star-avatar">
+            <span id="reader-avatar-char">✦</span>
+          </div>
+        </div>
+
+        <div class="chat-main-col">
+          <div class="chat-sender-row">
+            <span id="reader-from" class="chat-sender-name"></span>
+            <span class="chat-sep-dot">·</span>
+            <span class="chat-to-tag">To <span id="reader-to"></span></span>
+            <span id="reader-badge" class="chat-mode-tag">星轨祝福</span>
+          </div>
+
+          <div class="glass-chat-bubble">
+            <button class="bubble-close" data-close="modal-reader" aria-label="关闭">✕</button>
+            <div id="reader-content" class="bubble-text"></div>
+            <div class="bubble-meta-row">
+              <button type="button" id="reader-magic-chip" class="bubble-magic-tag hidden" title="点击重放粒子烟花"></button>
+              <span class="bubble-status">✦ 星光已送达</span>
+            </div>
+          </div>
+
+          <div class="bubble-actions-row">
+            <button id="btn-echo" class="pill-reaction">
+              <span class="echo-spark">✦</span>
+              <span id="echo-label">回赠星光</span>
+              <span id="echo-count" class="echo-count"></span>
+            </button>
+            <button id="btn-pass-on" class="pill-pass-on hidden">
+              接力送祝福 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 2: Fine Frosted-Glass Letterpress Stationery Compose Sheet (Zero SaaS boxes!) -->
+    <div id="modal-compose" class="modal-backdrop hidden" aria-hidden="true">
+      <div class="stationery-sheet compose-card">
+        <button class="stationery-close" data-close="modal-compose" aria-label="关闭">✕</button>
+
+        <div class="compose-step" id="compose-step-form">
+          <div class="stationery-eyebrow">
+            <span class="eyebrow-line"></span>
+            <span>STARLIGHT LETTER</span>
+            <span class="eyebrow-line"></span>
+          </div>
+
+          <div class="letter-inline-field">
+            <label for="input-to">Dear</label>
+            <input id="input-to" type="text" maxlength="16" placeholder="写给谁" autocomplete="off" />
+          </div>
+
+          <div class="letter-paper-area">
+            <textarea id="input-content" rows="4" placeholder="把这一年的心意，折进一颗星光里……&#10;（随心写下 浪漫 / 温柔 / 想念 / 安稳 / 温暖 / 好运 / 闪耀 / 治愈 / 勇敢 / 健康 / 开心 / 感恩 等真挚祝福，拆开时会自动感应情绪，绽放对应寓意的粒子烟花）"></textarea>
+            <div class="textarea-meta">
+              <span id="compose-magic-hint" class="compose-magic-hint"></span>
+              <span id="char-count" class="char-count"></span>
+            </div>
+          </div>
+
+          <div class="letter-inline-field align-right">
+            <label for="input-from">Yours,</label>
+            <input id="input-from" type="text" maxlength="16" placeholder="你的署名" autocomplete="off" />
+          </div>
+
+          <div class="stationery-footer-bar">
+            <div class="whisper-switch">
+              <button type="button" id="opt-public" class="whisper-opt active">
+                <span class="seg-dot public"></span> 公开星轨
+              </button>
+              <span class="whisper-sep">/</span>
+              <button type="button" id="opt-private" class="whisper-opt">
+                <span class="seg-dot private"></span> 仅 TA 可见
+              </button>
+            </div>
+          </div>
+
+          <button id="btn-to-launch" class="btn-wax-seal">
+            <span class="btn-star-glint">✦</span>
+            <span>折成星光，准备放飞</span>
+          </button>
+        </div>
+
+        <!-- Step 2: Interactive Swipe-Up Launchpad -->
+        <div class="compose-step hidden" id="compose-step-launch">
+          <div class="stationery-eyebrow">
+            <span class="eyebrow-line"></span>
+            <span>SLIDE UP TO RELEASE</span>
+            <span class="eyebrow-line"></span>
+          </div>
+
+          <div class="launch-preview">
+            <div class="launch-to">Dear <span id="launch-preview-to"></span>,</div>
+            <div class="launch-msg" id="launch-preview-msg"></div>
+            <div class="launch-from">Yours, <span id="launch-preview-from"></span></div>
+          </div>
+
+          <div id="launch-track" class="launch-track">
+            <div class="launch-beam"></div>
+            <div class="launch-arrows">
+              <span>⌃</span><span>⌃</span><span>⌃</span>
+            </div>
+            <div id="launch-star-handle" class="launch-star-handle" role="button" tabindex="0">
+              <div class="handle-core">✦</div>
+            </div>
+          </div>
+          <button id="btn-launch-back" class="btn-text-subtle">返回重写</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 3: Borderless Gallery Exhibition Poster & Share Overlay -->
+    <div id="modal-share" class="share-gallery-overlay hidden" aria-hidden="true">
+      <button class="gallery-close" data-close="modal-share" aria-label="关闭">✕</button>
+
+      <div class="gallery-stage">
+        <div class="gallery-poster-wrap">
+          <img id="poster-img" alt="圣诞星光邀请海报" />
+          <div id="poster-loading" class="poster-loading">正在印制专属星光海报…</div>
+        </div>
+
+        <p id="share-subtitle" class="gallery-caption">长按海报即可保存转发，或复制专属祝福链接</p>
+        <span id="share-title" class="hidden"></span>
+
+        <div class="gallery-action-bar">
+          <button id="btn-copy-link" class="pill-gallery-primary">
+            <span>✦</span> 复制祝福链接
+          </button>
+          <button id="btn-download-poster" class="pill-gallery-glass">保存海报</button>
+          <button id="btn-preview-recipient" class="pill-gallery-glass hidden">预览 TA 视角</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Toast -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script type="module" src="/src/entry.ts"></script>
+</body>
+</html>
