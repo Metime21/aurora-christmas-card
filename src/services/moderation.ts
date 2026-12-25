@@ -1,12 +1,16 @@
 /**
- * Global Settlement Deadline & Content Safety Guard
+ * Optional Settlement Deadline & Content Safety Guard
  *
- * Settlement Time: 2026-12-25 24:00:00 UTC-12 (AoE — Anywhere on Earth, the very last timezone on Earth to finish Christmas Day!)
- * Equivalent in UTC:     2026-12-26T12:00:00.000Z
- * Equivalent in Beijing: 2026-12-26 20:00:00 (UTC+8)
+ * By default, the open-source edition stays permanently open so anyone can deploy
+ * or remix it year-round. To automatically seal a tree into read-only mode after
+ * a specific holiday cutoff, set `VITE_DEADLINE_ISO` at build time (ISO-8601 UTC,
+ * e.g. `2026-12-26T12:00:00.000Z`).
  */
-export const CHRISTMAS_DEADLINE_ISO = '2026-12-26T12:00:00.000Z';
-export const CHRISTMAS_DEADLINE_MS = Date.parse(CHRISTMAS_DEADLINE_ISO);
+const RAW_DEADLINE_ISO = (
+  (import.meta as { env?: Record<string, string | undefined> }).env?.VITE_DEADLINE_ISO || ''
+).trim();
+export const CHRISTMAS_DEADLINE_ISO = RAW_DEADLINE_ISO;
+export const CHRISTMAS_DEADLINE_MS = RAW_DEADLINE_ISO ? Date.parse(RAW_DEADLINE_ISO) : Number.NaN;
 
 /**
  * Optimal visual capacity on the 3.35-turn 3D helical starlight halo:
@@ -20,6 +24,7 @@ export const MAX_NAME_LENGTH = 16;
 
 export function isTreeSealedNow(serverSealed?: boolean): boolean {
   if (serverSealed === true) return true;
+  if (!Number.isFinite(CHRISTMAS_DEADLINE_MS)) return false;
   return Date.now() >= CHRISTMAS_DEADLINE_MS;
 }
 

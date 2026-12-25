@@ -112,7 +112,7 @@ class LocalTreeStorage implements WishStorageAdapter {
     const state = this.read(treeId);
     state.totalCount = state.wishes.length;
     state.sealed = isTreeSealedNow();
-    state.deadlineIso = CHRISTMAS_DEADLINE_ISO;
+    state.deadlineIso = CHRISTMAS_DEADLINE_ISO || undefined;
     return state;
   }
 

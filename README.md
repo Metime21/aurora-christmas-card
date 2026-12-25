@@ -57,12 +57,28 @@ npm run dev      # 本地预览 / Local dev server
 npm run build    # 构建纯静态产物 / Production static build -> dist/
 ```
 
-编译后的 `dist/` 为纯静态文件，可直接部署到个人云服务器（Nginx）、GitHub Pages、Vercel 或任意静态托管空间。默认零后端即可运行；如需多人云端共享同一棵树，在构建前配置后端接口地址环境变量（接口定义见 `src/services/storage.ts`）：
+编译后的 `dist/` 为纯静态文件，可直接部署到个人云服务器（Nginx）、GitHub Pages、Vercel 或任意静态托管空间。支持两种运行模式：
 
-The built `dist/` folder is pure static HTML/JS/CSS and runs on any personal server or static host with zero backend required. To sync a shared multi-user tree across devices, provide your own backend API via `VITE_API_BASE` (see `src/services/storage.ts`):
+1. **纯静态模式（默认，零后端开箱即用）**：
+   直接托管 `dist/` 即可使用。支持 1 对 1 写祝福并生成专属链接发给亲友，对方在手机上可直接拆开水晶礼盒、触发粒子烟花并保存纪念贺卡（祝福数据通过浏览器本地存储与紧凑 URL 编码传递，各设备之间不汇总共享同一棵树）。
+2. **共享星树模式（接入自有数据库，解锁全员共享 36 星光轮替与累计编号）**：
+   本仓库不绑定任何特定云厂商或私有数据库。如需让所有朋友点亮同一棵共享星树并同步全网递进编号，可按 **[通用数据库与后端接口规范（docs/BACKEND_API.md）](./docs/BACKEND_API.md)** 用任意后端与数据库（SQLite / PostgreSQL / MySQL 等）实现 2 张表与 3 个接口，构建时传入 `VITE_API_BASE` 即可：
+
+The built `dist/` folder is pure static HTML/JS/CSS and supports two deployment modes:
+
+1. **Pure Static Mode (default, zero backend)**:
+   Host `dist/` on any static server or personal host. Supports 1-to-1 gifting out of the box (recipients unwrap the crystal box, trigger particle fireworks, and save their keepsake card via compact URL payloads, without cross-device shared tree counts).
+2. **Shared Tree Mode (bring your own database for the shared 36-star orbit & global numbering)**:
+   This repo stays 100% vendor-neutral. To sync a shared multi-user tree across devices, implement the 2-table schema and 3 REST endpoints in **[docs/BACKEND_API.md](./docs/BACKEND_API.md)** on any database (SQLite / PostgreSQL / MySQL / etc.) and build with `VITE_API_BASE`:
 
 ```bash
 VITE_API_BASE=https://your-api.example.com npm run build
+```
+
+如需在特定日期后自动封存为只读纪念态，可在构建时额外传入可选环境变量 `VITE_DEADLINE_ISO`（默认永久开放，不锁死）：
+
+```bash
+VITE_DEADLINE_ISO=2026-12-26T12:00:00.000Z npm run build
 ```
 
 ---
@@ -72,7 +88,9 @@ VITE_API_BASE=https://your-api.example.com npm run build
 ```text
 ├── index.html                        # Entry HTML & opening curtain
 ├── public/audio/                     # Procedurally synthesized prelude & holiday BGM (Public Domain melody)
-├── docs/preview/                     # Gallery preview screenshots
+├── docs/
+│   ├── BACKEND_API.md                # Vendor-neutral SQL schema & REST API spec (optional shared tree)
+│   └── preview/                      # Gallery preview screenshots
 └── src/
     ├── main.ts                       # Interactive choreography & share flow
     ├── scene/                        # 3D particle tree, aurora shaders & firework engine
