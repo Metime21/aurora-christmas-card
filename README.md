@@ -21,7 +21,7 @@
 
 | 祝福烟花 · Firework & Blessing Card | 银钻星树 · 36-Star Orbit & Crystal Gift | 墨蓝烫金贺卡 · Numbered Keepsake Card |
 | :---: | :---: | :---: |
-| <img src="./docs/preview/01-firework-blessing.png" width="240" alt="拆开水晶礼盒触发璀璨加冕星冠粒子烟花与祝福气泡 / Unwrapped Crystal Gift & Starlight Tiara Firework" /> | <img src="./docs/preview/02-starlight-tree.png" width="240" alt="36 颗三色珠宝星光全点亮的 3D 银钻圣诞树与水晶礼盒 / 36-Star Silver Diamond Tree & Crystal Gift Box" /> | <img src="./docs/preview/03-keepsake-card.png" width="240" alt="深邃墨蓝烫金专属编号纪念贺卡 / Midnight Ink-Blue Numbered Keepsake Card" /> |
+| <img src="./docs/preview/01-starlight-tiara.png" width="240" alt="拆开水晶礼盒触发璀璨加冕星冠粒子烟花与祝福气泡 / Unwrapped Crystal Gift & Starlight Tiara Firework" /> | <img src="./docs/preview/02-starlight-tree.png" width="240" alt="36 颗三色珠宝星光全点亮的 3D 银钻圣诞树与水晶礼盒 / 36-Star Silver Diamond Tree & Crystal Gift Box" /> | <img src="./docs/preview/03-keepsake-card.png" width="240" alt="深邃墨蓝烫金专属编号纪念贺卡 / Midnight Ink-Blue Numbered Keepsake Card" /> |
 
 ---
 
