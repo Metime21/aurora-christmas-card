@@ -8,7 +8,7 @@
 *A mobile-first interactive 3D particle Christmas greeting card crafted to be passed among friends.*<br/>
 *Styled with **haute-joaillerie light & polar aurora aesthetics** — a crushed-diamond silver fir, three-tone jewel starlight orbits, a pure-particle crystal gift box, and a midnight ink-blue foil keepsake card.*
 
-[![License](https://img.shields.io/badge/License-Non--Commercial_Only-c8a96a?style=flat-square)](./LICENSE)
+[![License](https://img.shields.io/badge/License-Non--Commercial_(Free)-c8a96a?style=flat-square)](./LICENSE)
 [![Attribution](https://img.shields.io/badge/Attribution-Required-1c2942?style=flat-square)](./NOTICE)
 [![Three.js](https://img.shields.io/badge/Three.js-WebGL-0e182c?style=flat-square)](#)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Vite-0e182c?style=flat-square)](#)
@@ -19,9 +19,9 @@
 
 ### 画面预览 · Preview
 
-| 圣诞启程 · Opening Curtain | 银钻星树 · Starlight Tree & Crystal Gift | 墨蓝烫金贺卡 · Keepsake Card |
+| 祝福烟花 · Firework & Blessing Card | 银钻星树 · 36-Star Orbit & Crystal Gift | 墨蓝烫金贺卡 · Numbered Keepsake Card |
 | :---: | :---: | :---: |
-| <img src="./docs/preview/01-opening.png" width="240" alt="圣诞启程开屏 / Opening Curtain" /> | <img src="./docs/preview/02-starlight-tree.png" width="240" alt="3D 银钻圣诞树与水晶礼盒 / Starlight Tree & Crystal Gift Box" /> | <img src="./docs/preview/03-keepsake-card.png" width="240" alt="深邃墨蓝烫金纪念贺卡 / Midnight Ink-Blue Keepsake Card" /> |
+| <img src="./docs/preview/01-firework-blessing.png" width="240" alt="拆开水晶礼盒触发皇家星尘雪橇粒子烟花与祝福气泡 / Unwrapped Crystal Gift & Royal Sleigh Firework" /> | <img src="./docs/preview/02-starlight-tree.png" width="240" alt="36 颗三色珠宝星光全点亮的 3D 银钻圣诞树与水晶礼盒 / 36-Star Silver Diamond Tree & Crystal Gift Box" /> | <img src="./docs/preview/03-keepsake-card.png" width="240" alt="深邃墨蓝烫金专属编号纪念贺卡 / Midnight Ink-Blue Numbered Keepsake Card" /> |
 
 ---
 
@@ -92,7 +92,7 @@ Copyright (c) 2026 [Metime21](https://github.com/Metime21)
 本项目代码采用 **PolyForm Noncommercial 1.0.0**，视觉美术、粒子点云与音频采用 **CC BY-NC-SA 4.0**（完整正文见 [LICENSE](./LICENSE) 与 [NOTICE](./NOTICE)）：
 
 - **允许**：个人学习研究；自行部署到个人云服务器或静态空间免费发给亲友；保留原作者署名（`Metime21`）与原仓库链接的非营利二次改造（公开分享须继续保持相同非商用协议）。
-- **禁止**：售卖源码或模板、收费代做或代部署、用于商业引流 / 广告变现 / 付费解锁，或删除原作者版权声明。
+- **未经授权禁止商用**：未经作者书面授权，禁止搬运售卖源码或模板、收费代做或代部署、用于商业引流 / 广告变现 / 付费解锁，或删除原作者版权声明。
 - **商业授权与品牌节日定制**：如需商业使用授权，或为品牌定制节日限定视觉（专属色系、定制粒子意象与互动贺卡），请在本仓库提交标题带 `[Commercial]` 的 Issue 联系原作者。
 - **免责声明**：本项目按原样（AS-IS）提供，不附带任何担保。自行部署产生的服务器费用及站点内容合规责任由部署者自行承担。
 
@@ -100,6 +100,6 @@ Copyright (c) 2026 [Metime21](https://github.com/Metime21)
 Source code is licensed under **PolyForm Noncommercial 1.0.0**; original visual art, particle point clouds, and synthesized audio are additionally licensed under **CC BY-NC-SA 4.0** (see [LICENSE](./LICENSE) and [NOTICE](./NOTICE)):
 
 - **Permitted**: Personal study, self-hosting freely for family and friends, and non-commercial derivative works **with clear attribution to `Metime21` and a link back to this repository** (public derivatives must remain under the same non-commercial terms).
-- **Prohibited**: Reselling source code or templates, paid deployment services, commercial marketing / lead generation, ad monetization, paywalls, or removing original copyright notices.
+- **Prohibited Without Commercial License**: Without prior written permission from the author, reselling source code or templates, paid deployment services, commercial marketing / lead generation, ad monetization, paywalls, or removing original copyright notices are prohibited.
 - **Commercial Licensing & Bespoke Brand Editions**: For commercial licensing or custom holiday brand editions (bespoke color palettes, custom particle motifs, and interactive cards), please open a GitHub Issue prefixed with `[Commercial]` on this repository.
 - **Disclaimer**: Provided "AS IS" without warranty of any kind. Self-hosters are solely responsible for their own hosting costs and site content compliance.
