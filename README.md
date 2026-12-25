@@ -2,7 +2,11 @@
 
 # 极光星树 · Aurora Christmas Card
 
-一张可以在手机上打开、传给朋友的 3D 粒子圣诞互动贺卡。
+一张可以在手机上打开、传给朋友的 3D 粒子圣诞互动贺卡。<br/>
+以**高定珠宝光影与极光夜空**为视觉基调——碎钻银松、三色珠宝星轨、纯粒子水晶礼盒与墨蓝烫金贺卡，让每一句节日祝福都像拆开一份珍藏礼物。
+
+*A mobile-first interactive 3D particle Christmas greeting card crafted to be passed among friends.*<br/>
+*Styled with **haute-joaillerie light & polar aurora aesthetics** — a crushed-diamond silver fir, three-tone jewel starlight orbits, a pure-particle crystal gift box, and a midnight ink-blue foil keepsake card.*
 
 [![License](https://img.shields.io/badge/License-Non--Commercial_Only-c8a96a?style=flat-square)](./LICENSE)
 [![Attribution](https://img.shields.io/badge/Attribution-Required-1c2942?style=flat-square)](./NOTICE)
@@ -13,11 +17,11 @@
 
 ---
 
-### 画面预览
+### 画面预览 · Preview
 
-| 圣诞启程 · 极光开屏 | 银钻星树 · 星轨与水晶礼盒 | 墨蓝烫金纪念贺卡 |
+| 圣诞启程 · Opening Curtain | 银钻星树 · Starlight Tree & Crystal Gift | 墨蓝烫金贺卡 · Keepsake Card |
 | :---: | :---: | :---: |
-| <img src="./docs/preview/01-opening.png" width="240" alt="圣诞启程开屏" /> | <img src="./docs/preview/02-starlight-tree.png" width="240" alt="3D 银钻圣诞树与水晶礼盒" /> | <img src="./docs/preview/03-keepsake-card.png" width="240" alt="深邃墨蓝烫金纪念贺卡" /> |
+| <img src="./docs/preview/01-opening.png" width="240" alt="圣诞启程开屏 / Opening Curtain" /> | <img src="./docs/preview/02-starlight-tree.png" width="240" alt="3D 银钻圣诞树与水晶礼盒 / Starlight Tree & Crystal Gift Box" /> | <img src="./docs/preview/03-keepsake-card.png" width="240" alt="深邃墨蓝烫金纪念贺卡 / Midnight Ink-Blue Keepsake Card" /> |
 
 ---
 
@@ -31,21 +35,31 @@
 - **公开星轨 / 仅 TA 可见**：可以公开点亮星环（最多同时环绕 36 颗星光，超过后随转动自动轮替），也可以折成「仅 TA 可见」的悄悄话，只凭专属链接或二维码解封。
 - **专属纪念贺卡**：送出祝福或点右上角「贺卡」，都能生成一张深邃墨蓝烫金纪念卡片，长按即可保存或发给朋友。
 
+### How to Play & Easter Eggs
+
+- **Opening Curtain**: Tap the floating snowflake to awaken the polar aurora sky. Once the shooting star lands on the Earth horizon arc, tap it to watch silver diamond particles swirl into a Christmas tree in sync with the orchestral melody.
+- **Spin Like a Music Box**: Drag horizontally to spin the 3D tree and starlight halo; each wish star chimes softly and glows brighter as it glides across the front.
+- **Tap the Night Sky**: Tap the aurora sky above the crown star to summon a wishing shooting star, or stroke the tree branches to send stardust ripples with soft chimes.
+- **Secret Wish-Triggered Fireworks**: Words of love, longing, peace, warmth, luck, courage, comfort, or joy automatically trigger matching 3D particle firework sculptures and shift the aurora palette when your friend unwraps the gift.
+- **Echo a Star**: Tap *Echo* on any blessing to send warmth back — echoed stars gain 3 tiny golden companion sparkles orbiting gently around them.
+- **Public Orbit or Private Whisper**: Light a public star on the shared halo (up to 36 visible stars at once, rotating smoothly behind the tree when more arrive), or seal a private whisper unlocked only via the recipient's personal link or QR code.
+- **Keepsake Card**: Save a 900×1440 midnight ink-blue champagne-foil holiday card anytime to share or keep.
+
 ---
 
-### 本地运行与自托管
+### 本地运行与自托管 · Quick Start & Self-Hosting
 
-需要 Node.js 18+：
+需要 Node.js 18+ / Requires Node.js 18+:
 
 ```bash
 npm install
-npm run dev      # 本地预览
-npm run build    # 生成静态文件到 dist/
+npm run dev      # 本地预览 / Local dev server
+npm run build    # 构建纯静态产物 / Production static build -> dist/
 ```
 
-编译后的 `dist/` 是纯静态文件，可以直接放到你自己的云服务器（Nginx）、GitHub Pages、Vercel 或任意静态空间里打开使用。
+编译后的 `dist/` 为纯静态文件，可直接部署到个人云服务器（Nginx）、GitHub Pages、Vercel 或任意静态托管空间。默认零后端即可运行；如需多人云端共享同一棵树，在构建前配置后端接口地址环境变量（接口定义见 `src/services/storage.ts`）：
 
-默认情况下采用本地存储 + 链接携带礼盒参数，零后端即可跑起来。如果你想多人实时共享同一棵云端圣诞树，在编译前配置后端地址环境变量即可（接口格式见 `src/services/storage.ts`）：
+The built `dist/` folder is pure static HTML/JS/CSS and runs on any personal server or static host with zero backend required. To sync a shared multi-user tree across devices, provide your own backend API via `VITE_API_BASE` (see `src/services/storage.ts`):
 
 ```bash
 VITE_API_BASE=https://your-api.example.com npm run build
@@ -53,33 +67,39 @@ VITE_API_BASE=https://your-api.example.com npm run build
 
 ---
 
-### 目录结构
+### 目录结构 · Project Structure
 
 ```text
-├── index.html                        # 入口页面与「圣诞启程」首屏
-├── public/audio/                     # 原创自合成圣诞前奏与主配乐（公有领域旋律）
-├── docs/preview/                     # 展示截图
+├── index.html                        # Entry HTML & opening curtain
+├── public/audio/                     # Procedurally synthesized prelude & holiday BGM (Public Domain melody)
+├── docs/preview/                     # Gallery preview screenshots
 └── src/
-    ├── main.ts                       # 交互编排与分享流程
-    ├── scene/                        # 3D 粒子圣诞树、极光着色器、粒子烟花引擎
-    ├── components/ParticleGiftBox.ts # 零依赖纯 Canvas 2D 水晶礼盒组件
-    ├── config/                       # 节日配色、粒子点云与语义匹配规则
-    ├── audio/soundEngine.ts          # 移动端音频解锁与交互音效
-    └── services/                     # 纪念贺卡生成、内容过滤与存储适配
+    ├── main.ts                       # Interactive choreography & share flow
+    ├── scene/                        # 3D particle tree, aurora shaders & firework engine
+    ├── components/ParticleGiftBox.ts # Zero-dependency pure Canvas 2D crystal gift box
+    ├── config/                       # Palette, particle point clouds & semantic triggers
+    ├── audio/soundEngine.ts          # Mobile audio unlock & harmonic chimes
+    └── services/                     # Keepsake card renderer, moderation & storage adapter
 ```
 
 ---
 
-### 许可协议与使用边界
+### 许可协议与使用边界 · License & Usage Terms
 
 Copyright (c) 2026 [Metime21](https://github.com/Metime21)
 
-本项目代码采用 **PolyForm Noncommercial 1.0.0**，视觉美术、粒子点云与音频采用 **CC BY-NC-SA 4.0**（全文见 [LICENSE](./LICENSE) 与 [NOTICE](./NOTICE)）：
+#### 中文说明
+本项目代码采用 **PolyForm Noncommercial 1.0.0**，视觉美术、粒子点云与音频采用 **CC BY-NC-SA 4.0**（完整正文见 [LICENSE](./LICENSE) 与 [NOTICE](./NOTICE)）：
 
-- **可以**：个人学习研究；自行部署到你的云服务器或静态空间免费送给亲友；保留原作者署名（`Metime21`）与原仓库链接的非营利二次改造（公开分享须继续保持非商用协议）。
-- **不可以**：售卖源码或模板、收费代做或代部署、用于商业引流/广告变现/付费解锁，或删除原作者版权声明。
+- **允许**：个人学习研究；自行部署到个人云服务器或静态空间免费发给亲友；保留原作者署名（`Metime21`）与原仓库链接的非营利二次改造（公开分享须继续保持相同非商用协议）。
+- **禁止**：售卖源码或模板、收费代做或代部署、用于商业引流 / 广告变现 / 付费解锁，或删除原作者版权声明。
+- **商业授权与品牌节日定制**：如需商业使用授权，或为品牌定制节日限定视觉（专属色系、定制粒子意象与互动贺卡），请在本仓库提交标题带 `[Commercial]` 的 Issue 联系原作者。
+- **免责声明**：本项目按原样（AS-IS）提供，不附带任何担保。自行部署产生的服务器费用及站点内容合规责任由部署者自行承担。
 
-**商业授权与品牌节日定制（Commercial Licensing & Brand Editions）**
-如需商业使用授权，或为品牌定制节日限定视觉（专属色系、定制粒子意象与互动贺卡），请在本仓库提交标题带 `[Commercial]` 的 Issue 联系原作者。
+#### English Terms
+Source code is licensed under **PolyForm Noncommercial 1.0.0**; original visual art, particle point clouds, and synthesized audio are additionally licensed under **CC BY-NC-SA 4.0** (see [LICENSE](./LICENSE) and [NOTICE](./NOTICE)):
 
-**免责声明**：本项目按原样（AS-IS）提供，不附带任何担保。自行部署产生的服务器费用及站点内容合规责任由部署者自行承担。
+- **Permitted**: Personal study, self-hosting freely for family and friends, and non-commercial derivative works **with clear attribution to `Metime21` and a link back to this repository** (public derivatives must remain under the same non-commercial terms).
+- **Prohibited**: Reselling source code or templates, paid deployment services, commercial marketing / lead generation, ad monetization, paywalls, or removing original copyright notices.
+- **Commercial Licensing & Bespoke Brand Editions**: For commercial licensing or custom holiday brand editions (bespoke color palettes, custom particle motifs, and interactive cards), please open a GitHub Issue prefixed with `[Commercial]` on this repository.
+- **Disclaimer**: Provided "AS IS" without warranty of any kind. Self-hosters are solely responsible for their own hosting costs and site content compliance.
