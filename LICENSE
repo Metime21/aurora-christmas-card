@@ -6,12 +6,12 @@ Copyright (c) 2026 Metime21 (https://github.com/Metime21)
 
 ## 中文简明条款摘要（完整法律条款以英文正文为准）
 
-本项目（包含源代码、GLSL 着色器、3D 粒子编舞、15 套粒子烟花点云、贺卡排版与自合成圣诞配乐）免费开放给个人学习与非营利分享使用，遵循 **PolyForm Noncommercial 1.0.0（代码部分）** 与 **CC BY-NC-SA 4.0（创意美术与音频部分）**：
+本项目（包含源代码、GLSL 着色器、3D 粒子编舞、粒子烟花点云、贺卡排版与自合成圣诞配乐）免费开放给个人学习与非营利分享使用，遵循 **PolyForm Noncommercial 1.0.0（代码部分）** 与 **CC BY-NC-SA 4.0（创意美术与音频部分）**：
 
 - ✅ **允许（Free for Non-Commercial Use）**：
   - 个人学习、研究代码与动效实现；
-  - 自行部署到你的个人云服务器或任意静态托管平台，免费转发给亲友使用；
-  - 非营利目的的二次创作与改造，**但必须显著保留原作者署名（`Metime21`）与本仓库链接**，且公开发布的二次创作须采用相同的非商用许可协议。
+  - 自行部署到你的个人云服务器或任意静态托管平台，免费转发给亲友使用（**贺卡前端页面无需任何作者水印，仅保留源码中的许可文件即可**）；
+  - 非营利目的的二次创作与风格改造（**贺卡界面同样免水印**，只需在源码许可文件及公开发布的仓库 README / 分享说明中保留原作者署名 `Metime21` 与本仓库链接，且公开二创须沿用相同的非商用许可协议）。
 - ❌ **严禁（Strictly Prohibited Without Commercial License）**：
   - 任何形式的商业用途、直接或间接盈利行为；
   - 搬运售卖源码或模板、在闲鱼/淘宝/小红书/电商平台收费代制作或收费代部署；
@@ -46,7 +46,7 @@ Required Notice: Copyright (c) 2026 Metime21 (https://github.com/Metime21). Lice
 
 ### Changes and New Works License
 
-The licensor grants you an additional copyright license to make changes and new works based on the software for any permitted purpose, provided that you retain clear attribution to the original author (`Metime21`) and distribute any public derivative works under these same noncommercial terms.
+The licensor grants you an additional copyright license to make changes and new works based on the software for any permitted purpose. No visible watermark is required on the rendered greeting card UI; simply retain the license/notice files in the source code, credit the original author (`Metime21`) with a link to this repository in any public derivative README or publication, and distribute any public derivative works under these same noncommercial terms.
 
 ### Noncommercial Purposes
 
@@ -68,7 +68,7 @@ As far as the law allows, the software comes as is, without any warranty or cond
 
 ## Part 2 — Creative Visuals, 3D Particle Choreography, Motif Point Clouds & Audio Assets
 
-All original creative visual designs, GLSL shader art, 3D particle Christmas tree & crystal gift box choreography, 15 firework particle motif point-cloud datasets (`src/config/motifPointClouds.ts`), keepsake card layout (`src/services/poster.ts`), and procedurally synthesized audio tracks (`public/audio/*.mp3`) are additionally licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)**:
+All original creative visual designs, GLSL shader art, 3D particle Christmas tree & crystal gift box choreography, firework particle motif point-cloud datasets (`src/config/motifPointClouds.ts`), keepsake card layout (`src/services/poster.ts`), and procedurally synthesized audio tracks (`public/audio/*.mp3`) are additionally licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)**:
 
 https://creativecommons.org/licenses/by-nc-sa/4.0/
 

@@ -91,7 +91,7 @@ Copyright (c) 2026 [Metime21](https://github.com/Metime21)
 #### 中文说明
 本项目代码采用 **PolyForm Noncommercial 1.0.0**，视觉美术、粒子点云与音频采用 **CC BY-NC-SA 4.0**（完整正文见 [LICENSE](./LICENSE) 与 [NOTICE](./NOTICE)）：
 
-- **允许**：个人学习研究；自行部署到个人云服务器或静态空间免费发给亲友；保留原作者署名（`Metime21`）与原仓库链接的非营利二次改造（公开分享须继续保持相同非商用协议）。
+- **允许**：个人学习研究；自行部署到个人云服务器或静态空间免费发给亲友（**贺卡页面保持干净，无需挂作者水印**）；非营利二次创作与风格改造（欢迎改成新年、七夕、生日等主题——**页面同样免水印，只需保留源码中的许可文件，并在公开发布的仓库 README 或发帖说明中注明原作者 `Metime21` 与本仓库链接**，公开二创须沿用相同非商用协议）。
 - **未经授权禁止商用**：未经作者书面授权，禁止搬运售卖源码或模板、收费代做或代部署、用于商业引流 / 广告变现 / 付费解锁，或删除原作者版权声明。
 - **商业授权与品牌节日定制**：如需商业使用授权，或为品牌定制节日限定视觉（专属色系、定制粒子意象与互动贺卡），请在本仓库提交标题带 `[Commercial]` 的 Issue 联系原作者。
 - **免责声明**：本项目按原样（AS-IS）提供，不附带任何担保。自行部署产生的服务器费用及站点内容合规责任由部署者自行承担。
@@ -99,7 +99,7 @@ Copyright (c) 2026 [Metime21](https://github.com/Metime21)
 #### English Terms
 Source code is licensed under **PolyForm Noncommercial 1.0.0**; original visual art, particle point clouds, and synthesized audio are additionally licensed under **CC BY-NC-SA 4.0** (see [LICENSE](./LICENSE) and [NOTICE](./NOTICE)):
 
-- **Permitted**: Personal study, self-hosting freely for family and friends, and non-commercial derivative works **with clear attribution to `Metime21` and a link back to this repository** (public derivatives must remain under the same non-commercial terms).
+- **Permitted**: Personal study, self-hosting freely for family and friends (**no visible author watermark required on the greeting card UI**), and non-commercial remixes or seasonal adaptations (**no on-screen watermark required — simply retain the source license files and credit `Metime21` with a link to this repository in your public README or post**, keeping public derivatives under the same non-commercial terms).
 - **Prohibited Without Commercial License**: Without prior written permission from the author, reselling source code or templates, paid deployment services, commercial marketing / lead generation, ad monetization, paywalls, or removing original copyright notices are prohibited.
 - **Commercial Licensing & Bespoke Brand Editions**: For commercial licensing or custom holiday brand editions (bespoke color palettes, custom particle motifs, and interactive cards), please open a GitHub Issue prefixed with `[Commercial]` on this repository.
 - **Disclaimer**: Provided "AS IS" without warranty of any kind. Self-hosters are solely responsible for their own hosting costs and site content compliance.
