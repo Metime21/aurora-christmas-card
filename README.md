@@ -33,7 +33,7 @@
 - **祝福密语触发不同情绪烟花**：写祝福时随心写下浪漫、想念、安稳、温暖、暴富、勇敢、治愈、开心等心意，朋友拆开礼盒时，夜空会自动绽放对应寓意的粒子烟花，背景极光也会随之变色。
 - **回赠星光**：点开任意祝福后可以「回赠星光」，收到回响的那颗星周围会亮起 3 颗绕转闪烁的小金星。
 - **公开星轨 / 仅 TA 可见**：可以公开点亮星环（最多同时环绕 36 颗星光，超过后随转动自动轮替），也可以折成「仅 TA 可见」的悄悄话，只凭专属链接或二维码解封。
-- **专属纪念贺卡**：送出祝福或点右上角「贺卡」，都能生成一张深邃墨蓝烫金纪念卡片，长按即可保存或发给朋友。
+- **专属纪念贺卡**：送出祝福或点右上角「贺卡」，都能实时生成一张深邃墨蓝烫金纪念卡片——**每张贺卡都定格当下独属的圣诞树星轨画面，带有专属递进编号（`N° 01`、`N° 02`…）与对应的祝福微缩印记**，长按即可保存或发给朋友。
 
 ### How to Play & Easter Eggs
 
@@ -43,7 +43,7 @@
 - **Secret Wish-Triggered Fireworks**: Words of love, longing, peace, warmth, luck, courage, comfort, or joy automatically trigger matching 3D particle firework sculptures and shift the aurora palette when your friend unwraps the gift.
 - **Echo a Star**: Tap *Echo* on any blessing to send warmth back — echoed stars gain 3 tiny golden companion sparkles orbiting gently around them.
 - **Public Orbit or Private Whisper**: Light a public star on the shared halo (up to 36 visible stars at once, rotating smoothly behind the tree when more arrive), or seal a private whisper unlocked only via the recipient's personal link or QR code.
-- **Keepsake Card**: Save a 900×1440 midnight ink-blue champagne-foil holiday card anytime to share or keep.
+- **Numbered Keepsake Card**: Save a 900×1440 midnight ink-blue champagne-foil holiday card anytime — **each card captures its own unique live moment of the starlight tree with an exclusive sequential edition number (`N° 01`, `N° 02`…) and engraved motif hallmark**.
 
 ---
 
